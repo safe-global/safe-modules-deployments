@@ -3,6 +3,8 @@
   "contractName": "AllowedModulePolicy",
   "version": "1.0.0",
   "networkAddresses": {
+    "1": "0x3D54991aeb1d8e55E0DB390233B3CCFBa7A64C87",
+    "137": "0x3D54991aeb1d8e55E0DB390233B3CCFBa7A64C87",
     "11155111": "0x3D54991aeb1d8e55E0DB390233B3CCFBa7A64C87"
   },
   "abi": [

@@ -7,6 +7,8 @@
     "expiry": "604800"
   },
   "networkAddresses": {
+    "1": "0x4A3f6c8DFe0991aC0defE24c24047f116ab354F4",
+    "137": "0x4A3f6c8DFe0991aC0defE24c24047f116ab354F4",
     "11155111": "0x4A3f6c8DFe0991aC0defE24c24047f116ab354F4"
   },
   "abi": [

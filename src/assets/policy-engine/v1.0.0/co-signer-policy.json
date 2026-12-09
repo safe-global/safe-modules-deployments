@@ -3,6 +3,8 @@
   "contractName": "CoSignerPolicy",
   "version": "1.0.0",
   "networkAddresses": {
+    "1": "0xA67a83EE20cf4556c8BCe5f5B7c5C404E8DF424F",
+    "137": "0xA67a83EE20cf4556c8BCe5f5B7c5C404E8DF424F",
     "11155111": "0xA67a83EE20cf4556c8BCe5f5B7c5C404E8DF424F"
   },
   "abi": [

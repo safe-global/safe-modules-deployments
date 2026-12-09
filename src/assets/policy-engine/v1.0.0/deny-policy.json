@@ -3,6 +3,8 @@
   "contractName": "DenyPolicy",
   "version": "1.0.0",
   "networkAddresses": {
+    "1": "0x40471856aF08eAa7f63d01897F2E104091D57ea0",
+    "137": "0x40471856aF08eAa7f63d01897F2E104091D57ea0",
     "11155111": "0x40471856aF08eAa7f63d01897F2E104091D57ea0"
   },
   "abi": [

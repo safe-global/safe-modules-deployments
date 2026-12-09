@@ -3,6 +3,8 @@
   "contractName": "NativeTransferPolicy",
   "version": "1.0.0",
   "networkAddresses": {
+    "1": "0x55aAC129395C283a30e8C93Dcd223141205cABdC",
+    "137": "0x55aAC129395C283a30e8C93Dcd223141205cABdC",
     "11155111": "0x55aAC129395C283a30e8C93Dcd223141205cABdC"
   },
   "abi": [
