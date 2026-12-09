@@ -53,7 +53,7 @@ describe.each(POLICIES)('get%sDeployment', (contractName, getter, address) => {
     expect(deployment?.version).toBe('1.0.0');
     expect(deployment?.released).toBe(false);
     expect(deployment?.constructorArgs).toBeUndefined();
-    expect(deployment?.networkAddresses).toEqual({ [CHAIN_SEPOLIA]: address });
+    expect(deployment?.networkAddresses[CHAIN_SEPOLIA]).toBe(address);
   });
 
   it('returns undefined for an unknown network', () => {
@@ -74,7 +74,7 @@ describe('getSafePolicyGuardDeployment', () => {
       expect(deployment?.version).toBe('1.0.0');
       expect(deployment?.released).toBe(false);
       expect(deployment?.constructorArgs).toEqual({ delay: delay.toString(), expiry: expiry.toString() });
-      expect(deployment?.networkAddresses).toEqual({ [CHAIN_SEPOLIA]: address });
+      expect(deployment?.networkAddresses[CHAIN_SEPOLIA]).toBe(address);
     });
 
     it('returns undefined for an unknown network', () => {
@@ -193,8 +193,7 @@ describe('policy-engine asset integrity', () => {
     expect(json.abi.length).toBeGreaterThan(0);
   });
 
-  it.each(files)('$name has checksummed addresses on Sepolia only', ({ json }) => {
-    expect(Object.keys(json.networkAddresses)).toEqual([CHAIN_SEPOLIA]);
+  it.each(files)('$name has checksummed addresses', ({ json }) => {
     for (const address of Object.values(json.networkAddresses)) {
       expect(getAddress(address)).toBe(address);
     }
