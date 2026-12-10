@@ -1,10 +1,17 @@
 {
-  "released": false,
+  "released": true,
   "contractName": "ERC20ApprovePolicy",
   "version": "1.0.0",
   "networkAddresses": {
     "1": "0x20d33a6d0Ce3b95Bd857e47646c0e09bC817D1dE",
+    "10": "0x20d33a6d0Ce3b95Bd857e47646c0e09bC817D1dE",
+    "56": "0x20d33a6d0Ce3b95Bd857e47646c0e09bC817D1dE",
+    "100": "0x20d33a6d0Ce3b95Bd857e47646c0e09bC817D1dE",
     "137": "0x20d33a6d0Ce3b95Bd857e47646c0e09bC817D1dE",
+    "143": "0x20d33a6d0Ce3b95Bd857e47646c0e09bC817D1dE",
+    "4663": "0x20d33a6d0Ce3b95Bd857e47646c0e09bC817D1dE",
+    "8453": "0x20d33a6d0Ce3b95Bd857e47646c0e09bC817D1dE",
+    "42161": "0x20d33a6d0Ce3b95Bd857e47646c0e09bC817D1dE",
     "11155111": "0x20d33a6d0Ce3b95Bd857e47646c0e09bC817D1dE"
   },
   "abi": [

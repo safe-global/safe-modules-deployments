@@ -42,8 +42,8 @@ const GUARDS: [bigint, bigint, string][] = [
 ];
 
 describe.each(POLICIES)('get%sDeployment', (contractName, getter, address) => {
-  it('returns undefined by default because the deployment is not released', () => {
-    expect(getter()).toBeUndefined();
+  it('returns the released deployment by default', () => {
+    expect(getter()?.networkAddresses[CHAIN_SEPOLIA]).toBe(address);
   });
 
   it('returns the deployment for Sepolia', () => {
@@ -51,7 +51,7 @@ describe.each(POLICIES)('get%sDeployment', (contractName, getter, address) => {
     expect(deployment).toBeDefined();
     expect(deployment?.contractName).toBe(contractName);
     expect(deployment?.version).toBe('1.0.0');
-    expect(deployment?.released).toBe(false);
+    expect(deployment?.released).toBe(true);
     expect(deployment?.constructorArgs).toBeUndefined();
     expect(deployment?.networkAddresses[CHAIN_SEPOLIA]).toBe(address);
   });
@@ -63,8 +63,8 @@ describe.each(POLICIES)('get%sDeployment', (contractName, getter, address) => {
 
 describe('getSafePolicyGuardDeployment', () => {
   describe.each(GUARDS)('delay %s, expiry %s', (delay, expiry, address) => {
-    it('returns undefined by default because the deployment is not released', () => {
-      expect(getSafePolicyGuardDeployment({ delay, expiry })).toBeUndefined();
+    it('returns its own released deployment by default', () => {
+      expect(getSafePolicyGuardDeployment({ delay, expiry })?.networkAddresses[CHAIN_SEPOLIA]).toBe(address);
     });
 
     it('returns its own deployment for Sepolia', () => {
@@ -72,7 +72,7 @@ describe('getSafePolicyGuardDeployment', () => {
       expect(deployment).toBeDefined();
       expect(deployment?.contractName).toBe('SafePolicyGuard');
       expect(deployment?.version).toBe('1.0.0');
-      expect(deployment?.released).toBe(false);
+      expect(deployment?.released).toBe(true);
       expect(deployment?.constructorArgs).toEqual({ delay: delay.toString(), expiry: expiry.toString() });
       expect(deployment?.networkAddresses[CHAIN_SEPOLIA]).toBe(address);
     });
@@ -91,7 +91,7 @@ describe('getSafePolicyGuardDeployment', () => {
     [UINT256_MAX, UINT256_MAX],
   ])('returns undefined for the unregistered pair delay %s, expiry %s', (delay, expiry) => {
     expect(getSafePolicyGuardDeployment({ delay, expiry }, { network: CHAIN_SEPOLIA })).toBeUndefined();
-    expect(getSafePolicyGuardDeployment({ delay, expiry }, { released: false })).toBeUndefined();
+    expect(getSafePolicyGuardDeployment({ delay, expiry })).toBeUndefined();
   });
 
   it.each<[string, bigint, bigint]>([
@@ -119,7 +119,7 @@ describe('getSafePolicyGuardDeployment', () => {
     );
   });
 
-  it('validates the config even when the default filter would return undefined', () => {
+  it('validates the config with the default filter', () => {
     expect(() => getSafePolicyGuardDeployment({ delay: 0n, expiry: 0n })).toThrow(RangeError);
   });
 });
@@ -128,8 +128,8 @@ describe('getSafePolicyGuardDeployments', () => {
   const expected = GUARDS.map(([, , address]) => address).sort();
   const addresses = (deployments: Deployment[]) => deployments.map((d) => d.networkAddresses[CHAIN_SEPOLIA]).sort();
 
-  it('returns an empty list by default because no configuration is released', () => {
-    expect(getSafePolicyGuardDeployments()).toEqual([]);
+  it('returns every released configuration by default', () => {
+    expect(addresses(getSafePolicyGuardDeployments())).toEqual(expected);
   });
 
   it('returns every configuration for Sepolia', () => {
@@ -188,7 +188,7 @@ describe('policy-engine asset integrity', () => {
     ]);
     expect(json.version).toBe('1.0.0');
     expect(versionDir).toBe(`v${json.version}`);
-    expect(json.released).toBe(false);
+    expect(json.released).toBe(true);
     expect(Array.isArray(json.abi)).toBe(true);
     expect(json.abi.length).toBeGreaterThan(0);
   });
@@ -235,12 +235,10 @@ describe('policy-engine asset integrity', () => {
   });
 
   it('registers every guard file in the getters', () => {
-    expect(getSafePolicyGuardDeployments({ released: false })).toHaveLength(guards.length);
+    expect(getSafePolicyGuardDeployments()).toHaveLength(guards.length);
     for (const { json } of guards) {
       const { delay, expiry } = json.constructorArgs as Record<string, string>;
-      expect(
-        getSafePolicyGuardDeployment({ delay: BigInt(delay), expiry: BigInt(expiry) }, { released: false }),
-      ).toEqual(json);
+      expect(getSafePolicyGuardDeployment({ delay: BigInt(delay), expiry: BigInt(expiry) })).toEqual(json);
     }
   });
 });

@@ -1,5 +1,5 @@
 {
-  "released": false,
+  "released": true,
   "contractName": "SafePolicyGuard",
   "version": "1.0.0",
   "constructorArgs": {
@@ -8,7 +8,13 @@
   },
   "networkAddresses": {
     "1": "0xf72B9e66c1d76B30D1bAc9d06254125467DAD488",
+    "10": "0xf72B9e66c1d76B30D1bAc9d06254125467DAD488",
+    "56": "0xf72B9e66c1d76B30D1bAc9d06254125467DAD488",
+    "100": "0xf72B9e66c1d76B30D1bAc9d06254125467DAD488",
     "137": "0xf72B9e66c1d76B30D1bAc9d06254125467DAD488",
+    "143": "0xf72B9e66c1d76B30D1bAc9d06254125467DAD488",
+    "8453": "0xf72B9e66c1d76B30D1bAc9d06254125467DAD488",
+    "42161": "0xf72B9e66c1d76B30D1bAc9d06254125467DAD488",
     "11155111": "0xf72B9e66c1d76B30D1bAc9d06254125467DAD488"
   },
   "abi": [

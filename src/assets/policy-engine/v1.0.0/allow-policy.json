@@ -1,10 +1,17 @@
 {
-  "released": false,
+  "released": true,
   "contractName": "AllowPolicy",
   "version": "1.0.0",
   "networkAddresses": {
     "1": "0xcDa5e8740EaBe7E3717E80dff69c96B4fFA2E2b4",
+    "10": "0xcDa5e8740EaBe7E3717E80dff69c96B4fFA2E2b4",
+    "56": "0xcDa5e8740EaBe7E3717E80dff69c96B4fFA2E2b4",
+    "100": "0xcDa5e8740EaBe7E3717E80dff69c96B4fFA2E2b4",
     "137": "0xcDa5e8740EaBe7E3717E80dff69c96B4fFA2E2b4",
+    "143": "0xcDa5e8740EaBe7E3717E80dff69c96B4fFA2E2b4",
+    "4663": "0xcDa5e8740EaBe7E3717E80dff69c96B4fFA2E2b4",
+    "8453": "0xcDa5e8740EaBe7E3717E80dff69c96B4fFA2E2b4",
+    "42161": "0xcDa5e8740EaBe7E3717E80dff69c96B4fFA2E2b4",
     "11155111": "0xcDa5e8740EaBe7E3717E80dff69c96B4fFA2E2b4"
   },
   "abi": [
