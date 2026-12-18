@@ -1,0 +1,187 @@
+{
+  "released": true,
+  "contractName": "ERC20TransferPolicy",
+  "version": "1.0.0",
+  "networkAddresses": {
+    "1": "0x53B8Cf91c70dCE1C0F3D60d579440f4d60C62587",
+    "10": "0x53B8Cf91c70dCE1C0F3D60d579440f4d60C62587",
+    "56": "0x53B8Cf91c70dCE1C0F3D60d579440f4d60C62587",
+    "100": "0x53B8Cf91c70dCE1C0F3D60d579440f4d60C62587",
+    "137": "0x53B8Cf91c70dCE1C0F3D60d579440f4d60C62587",
+    "143": "0x53B8Cf91c70dCE1C0F3D60d579440f4d60C62587",
+    "4663": "0x53B8Cf91c70dCE1C0F3D60d579440f4d60C62587",
+    "8453": "0x53B8Cf91c70dCE1C0F3D60d579440f4d60C62587",
+    "42161": "0x53B8Cf91c70dCE1C0F3D60d579440f4d60C62587",
+    "11155111": "0x53B8Cf91c70dCE1C0F3D60d579440f4d60C62587"
+  },
+  "abi": [
+    {
+      "inputs": [],
+      "name": "InvalidOperation",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidSelector",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidTransfer",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "Unauthorized",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "policyGuard",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "safe",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "token",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "recipient",
+          "type": "address"
+        }
+      ],
+      "name": "RecipientPermissionUsed",
+      "type": "event"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "safe",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "to",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        },
+        {
+          "internalType": "bytes",
+          "name": "data",
+          "type": "bytes"
+        },
+        {
+          "internalType": "enum Operation",
+          "name": "",
+          "type": "uint8"
+        },
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        },
+        {
+          "internalType": "bytes",
+          "name": "",
+          "type": "bytes"
+        },
+        {
+          "internalType": "AccessSelector.T",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "name": "checkTransaction",
+      "outputs": [
+        {
+          "internalType": "bytes4",
+          "name": "magicValue",
+          "type": "bytes4"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "safe",
+          "type": "address"
+        },
+        {
+          "internalType": "AccessSelector.T",
+          "name": "access",
+          "type": "uint256"
+        },
+        {
+          "internalType": "bytes",
+          "name": "data",
+          "type": "bytes"
+        }
+      ],
+      "name": "configure",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "policyGuard",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "safe",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "token",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "recipient",
+          "type": "address"
+        }
+      ],
+      "name": "getRecipientPermission",
+      "outputs": [
+        {
+          "internalType": "enum Permission",
+          "name": "permission",
+          "type": "uint8"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    }
+  ]
+}

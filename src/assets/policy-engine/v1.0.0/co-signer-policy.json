@@ -1,0 +1,180 @@
+{
+  "released": true,
+  "contractName": "CoSignerPolicy",
+  "version": "1.0.0",
+  "networkAddresses": {
+    "1": "0xA67a83EE20cf4556c8BCe5f5B7c5C404E8DF424F",
+    "10": "0xA67a83EE20cf4556c8BCe5f5B7c5C404E8DF424F",
+    "56": "0xA67a83EE20cf4556c8BCe5f5B7c5C404E8DF424F",
+    "100": "0xA67a83EE20cf4556c8BCe5f5B7c5C404E8DF424F",
+    "137": "0xA67a83EE20cf4556c8BCe5f5B7c5C404E8DF424F",
+    "143": "0xA67a83EE20cf4556c8BCe5f5B7c5C404E8DF424F",
+    "4663": "0xA67a83EE20cf4556c8BCe5f5B7c5C404E8DF424F",
+    "8453": "0xA67a83EE20cf4556c8BCe5f5B7c5C404E8DF424F",
+    "42161": "0xA67a83EE20cf4556c8BCe5f5B7c5C404E8DF424F",
+    "11155111": "0xA67a83EE20cf4556c8BCe5f5B7c5C404E8DF424F"
+  },
+  "abi": [
+    {
+      "inputs": [],
+      "name": "CoSignatureAlreadySpent",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "ModulePathUnsupported",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "NoCosignerConfigured",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "Unauthorized",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "safe",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "to",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "value",
+          "type": "uint256"
+        },
+        {
+          "internalType": "bytes",
+          "name": "data",
+          "type": "bytes"
+        },
+        {
+          "internalType": "enum Operation",
+          "name": "operation",
+          "type": "uint8"
+        },
+        {
+          "internalType": "address",
+          "name": "module",
+          "type": "address"
+        },
+        {
+          "internalType": "bytes",
+          "name": "context",
+          "type": "bytes"
+        },
+        {
+          "internalType": "AccessSelector.T",
+          "name": "access",
+          "type": "uint256"
+        }
+      ],
+      "name": "checkTransaction",
+      "outputs": [
+        {
+          "internalType": "bytes4",
+          "name": "magicValue",
+          "type": "bytes4"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "safe",
+          "type": "address"
+        },
+        {
+          "internalType": "AccessSelector.T",
+          "name": "access",
+          "type": "uint256"
+        },
+        {
+          "internalType": "bytes",
+          "name": "data",
+          "type": "bytes"
+        }
+      ],
+      "name": "configure",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "policyGuard",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "safe",
+          "type": "address"
+        },
+        {
+          "internalType": "AccessSelector.T",
+          "name": "access",
+          "type": "uint256"
+        }
+      ],
+      "name": "getCoSigner",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "cosigner",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "policyGuard",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "safe",
+          "type": "address"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "safeTxHash",
+          "type": "bytes32"
+        }
+      ],
+      "name": "isCoSignatureSpent",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "spent",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    }
+  ]
+}

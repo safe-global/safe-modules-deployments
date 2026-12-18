@@ -5,6 +5,7 @@ export interface Deployment {
   networkAddresses: Record<string, string>;
   contractName: string;
   released: boolean;
+  constructorArgs?: Record<string, string>;
 }
 
 export interface DeploymentFilter {

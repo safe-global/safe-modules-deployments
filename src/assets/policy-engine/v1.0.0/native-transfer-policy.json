@@ -1,0 +1,117 @@
+{
+  "released": true,
+  "contractName": "NativeTransferPolicy",
+  "version": "1.0.0",
+  "networkAddresses": {
+    "1": "0x55aAC129395C283a30e8C93Dcd223141205cABdC",
+    "10": "0x55aAC129395C283a30e8C93Dcd223141205cABdC",
+    "56": "0x55aAC129395C283a30e8C93Dcd223141205cABdC",
+    "100": "0x55aAC129395C283a30e8C93Dcd223141205cABdC",
+    "137": "0x55aAC129395C283a30e8C93Dcd223141205cABdC",
+    "143": "0x55aAC129395C283a30e8C93Dcd223141205cABdC",
+    "4663": "0x55aAC129395C283a30e8C93Dcd223141205cABdC",
+    "8453": "0x55aAC129395C283a30e8C93Dcd223141205cABdC",
+    "42161": "0x55aAC129395C283a30e8C93Dcd223141205cABdC",
+    "11155111": "0x55aAC129395C283a30e8C93Dcd223141205cABdC"
+  },
+  "abi": [
+    {
+      "inputs": [],
+      "name": "CalldataNotPermitted",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidOperation",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidTransfer",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "value",
+          "type": "uint256"
+        },
+        {
+          "internalType": "bytes",
+          "name": "data",
+          "type": "bytes"
+        },
+        {
+          "internalType": "enum Operation",
+          "name": "operation",
+          "type": "uint8"
+        },
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        },
+        {
+          "internalType": "bytes",
+          "name": "",
+          "type": "bytes"
+        },
+        {
+          "internalType": "AccessSelector.T",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "name": "checkTransaction",
+      "outputs": [
+        {
+          "internalType": "bytes4",
+          "name": "magicValue",
+          "type": "bytes4"
+        }
+      ],
+      "stateMutability": "pure",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        },
+        {
+          "internalType": "AccessSelector.T",
+          "name": "access",
+          "type": "uint256"
+        },
+        {
+          "internalType": "bytes",
+          "name": "data",
+          "type": "bytes"
+        }
+      ],
+      "name": "configure",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "pure",
+      "type": "function"
+    }
+  ]
+}
